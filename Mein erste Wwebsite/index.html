@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pastell Pinterest Moodboard</title>
+  <style>
+    :root {
+      --bg: #fff1f6;
+      --text: #5a4a55;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 241, 246, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-align: center;
+      z-index: 10;
+    }
+
+    .grid {
+      column-count: 4;
+      column-gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    @media (max-width: 1200px) { .grid { column-count: 3; } }
+    @media (max-width: 800px)  { .grid { column-count: 2; } }
+    @media (max-width: 500px)  { .grid { column-count: 1; } }
+
+    .pin {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .pin:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 35px rgba(0,0,0,0.12);
+    }
+
+    .image { width: 100%; height: 220px; overflow: hidden; }
+
+    .image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .content {
+      background: white;
+      padding: 1rem 1.2rem 1.3rem;
+    }
+
+    .content h3 { margin: 0 0 0.4rem 0; font-size: 1.05rem; }
+    .content p { margin: 0; font-size: 0.9rem; opacity: 0.8; }
+
+    footer { text-align: center; padding: 3rem 1rem; font-size: 0.85rem; opacity: 0.6; }
+
+    /* Modal CSS */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 20;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      overflow: auto;
+    }
+
+    .modal-content {
+      background: white;
+      margin: 5% auto;
+      padding: 2rem;
+      width: 80%;
+      max-width: 900px;
+      border-radius: 20px;
+    }
+
+    .close {
+      float: right;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    .moodboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .moodboard-grid img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>Pastell Pinterest Moodboard 🌸</header>
+
+<div class="grid">
+
+  <div class="pin" onclick="openMoodboard('mood1')">
+    <div class="image"><img src="IMG1.jpg" alt="Bild"></div>
+    <div class="content">
+      <h3>Rosa</h3>
+      <p>classy and elegant</p>
+    </div>
+  </div>
+
+  <div class="pin" onclick="openMoodboard('mood2')">
+    <div class="image"><img src="IMG2.jpg" alt="Bild"></div>
+    <div class="content">
+      <h3>Light blue</h3>
+      <p>cool and gentle</p>
+    </div>
+  </div>
+
+  <div class="pin" onclick="openMoodboard('mood3')">
+    <div class="image"><img src="IMG3.jpg" alt="Bild"></div>
+    <div class="content">
+      <h3>Lavender violet</h3>
+      <p>calming and dreamy</p>
+    </div>
+  </div>
+
+  <div class="pin" onclick="openMoodboard('mood4')">
+    <div class="image"><img src="IMG4.jpg" alt="Bild"></div>
+    <div class="content">
+      <h3>Soft green</h3>
+      <p>natural and tender</p>
+    </div>
+  </div>
+
+  <div class="pin" onclick="openMoodboard('mood5')">
+    <div class="image"><img src="IMG5.jpg" alt="Bild"></div>
+    <div class="content">
+      <h3>Butter yellow</h3>
+      <p>sunny and warm</p>
+    </div>
+  </div>
+
+  <div class="pin" onclick="openMoodboard('mood6')">
+    <div class="image"><img src="IMG66.jpg" alt="Bild"></div>
+    <div class="content">
+      <h3>Creamy white</h3>
+      <p>light and cloudy</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Moodboard Modals für alle 6 Pins -->
+<div id="mood1" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeMoodboard('mood1')">&times;</span>
+    <h2>Rosa Moodboard</h2>
+    <div class="moodboard-grid">
+      <img src="IMG11.jpg" alt="Bild">
+      <img src="IMG12.jpg" alt="Bild">
+      <img src="IMG13.jpg" alt="Bild">
+      <img src="IMG1.jpg" alt="Bild">
+<img src="IMG14.jpg" alt="Bild">
+<img src="IMG15.jpg" alt="Bild">
+<img src="IMG16.jpg" alt="Bild">
+<img src="IMG17.jpg" alt="Bild">
+<img src="IMG18.jpg" alt="Bild">
+<img src="IMG19.jpg" alt="Bild">
+<img src="IMG110.jpg" alt="Bild">
+<img src="IMG111.jpg" alt="Bild">
+
+    </div>
+  </div>
+</div>
+
+<div id="mood2" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeMoodboard('mood2')">&times;</span>
+    <h2>Light Blue Moodboard</h2>
+    <div class="moodboard-grid">
+      <img src="IMG21.jpg" alt="Bild">
+      <img src="IMG22.jpg" alt="Bild">
+      <img src="IMG23.jpg" alt="Bild">
+      <img src="IMG2.jpg" alt="Bild">
+<img src="IMG24.jpg" alt="Bild">
+<img src="IMG25.jpg" alt="Bild">
+<img src="IMG26.jpg" alt="Bild">
+<img src="IMG27.jpg" alt="Bild">
+<img src="IMG28.jpg" alt="Bild">
+<img src="IMG29.jpg" alt="Bild">
+<img src="IMG220.jpg" alt="Bild">
+<img src="IMG221.jpg" alt="Bild">
+    </div>
+  </div>
+</div>
+
+<div id="mood3" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeMoodboard('mood3')">&times;</span>
+    <h2>Lavender Violet Moodboard</h2>
+    <div class="moodboard-grid">
+      <img src="IMG31.jpg" alt="Bild">
+      <img src="IMG32.jpg" alt="Bild">
+      <img src="IMG33.jpg" alt="Bild">
+      <img src="IMG3.jpg" alt="Bild">
+<img src="IMG34.jpg" alt="Bild">
+<img src="IMG35.jpg" alt="Bild">
+<img src="IMG36.jpg" alt="Bild">
+<img src="IMG37.jpg" alt="Bild">
+<img src="IMG38.jpg" alt="Bild">
+<img src="IMG39.jpg" alt="Bild">
+<img src="IMG332.jpg" alt="Bild">
+<img src="IMG331.jpg" alt="Bild">
+    </div>
+  </div>
+</div>
+
+<div id="mood4" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeMoodboard('mood4')">&times;</span>
+    <h2>Soft Green Moodboard</h2>
+    <div class="moodboard-grid">
+      <img src="IMG41.jpg" alt="Bild">
+      <img src="IMG42.jpg" alt="Bild">
+      <img src="IMG43.jpg" alt="Bild">
+      <img src="IMG4.jpg" alt="Bild">
+<img src="IMG44.jpg" alt="Bild">
+<img src="IMG45.jpg" alt="Bild">
+<img src="IMG46.jpg" alt="Bild">
+<img src="IMG47.jpg" alt="Bild">
+<img src="IMG48.jpg" alt="Bild">
+<img src="IMG49.jpg" alt="Bild">
+<img src="IMG440.jpg" alt="Bild">
+<img src="IMG441.jpg" alt="Bild">
+    </div>
+  </div>
+</div>
+
+<div id="mood5" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeMoodboard('mood5')">&times;</span>
+    <h2>Butter Yellow Moodboard</h2>
+    <div class="moodboard-grid">
+      <img src="IMG51.jpg" alt="Bild">
+      <img src="IMG52.jpg" alt="Bild">
+      <img src="IMG53.jpg" alt="Bild">
+      <img src="IMG5.jpg" alt="Bild">
+ <img src="IMG54.jpg" alt="Bild">
+ <img src="IMG55.jpg" alt="Bild">
+ <img src="IMG56.jpg" alt="Bild">
+ <img src="IMG57.jpg" alt="Bild">
+ <img src="IMG58.jpg" alt="Bild">
+ <img src="IMG59.jpg" alt="Bild">
+ <img src="IMG550.jpg" alt="Bild">
+ <img src="IMG551.jpg" alt="Bild">
+
+    </div>
+  </div>
+</div>
+
+<div id="mood6" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeMoodboard('mood6')">&times;</span>
+    <h2>Creamy White Moodboard</h2>
+    <div class="moodboard-grid">
+      <img src="IMG61.jpg" alt="Bild">
+      <img src="IMG62.jpg" alt="Bild">
+      <img src="IMG63.jpg" alt="Bild">
+      <img src="IMG661.jpg" alt="Bild">
+<img src="IMG64.jpg" alt="Bild">
+<img src="IMG65.jpg" alt="Bild">
+<img src="IMG66.jpg" alt="Bild">
+<img src="IMG67.jpg" alt="Bild">
+<img src="IMG68.jpg" alt="Bild">
+<img src="IMG69.jpg" alt="Bild">
+<img src="IMG660.jpg" alt="Bild">
+<img src="IMG6.jpg" alt="Bild">
+
+
+
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 • Pastell Pinterest Vibes 💗</footer>
+
+<script>
+function openMoodboard(id) {
+  document.getElementById(id).style.display = 'block';
+}
+
+function closeMoodboard(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+window.onclick = function(event) {
+  if (event.target.classList.contains('modal')) {
+    event.target.style.display = 'none';
+  }
+}
+</script>
+
+</body>
+</html>
